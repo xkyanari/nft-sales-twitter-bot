@@ -1,6 +1,6 @@
-// external
+
 const { ethers } = require('ethers');
-// local
+
 const { currencies } = require('./currencies.js');
 
 function _reducer(previous, current) {
@@ -23,7 +23,7 @@ function getSeaportSalePrice(decodedLogData) {
     (item) => item.token.toLowerCase() === process.env.CONTRACT_ADDRESS.toLowerCase()
   );
 
-  // if nfts are on the offer side, then consideration is the total price, otherwise the offer is the total price
+  
   if (offerSideNfts) {
     const totalConsiderationAmount = consideration.reduce(_reducer, 0);
 
